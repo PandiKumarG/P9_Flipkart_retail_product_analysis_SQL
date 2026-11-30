@@ -1,0 +1,254 @@
+PROJECT 9: FLIPKART PRODUCT ANALYSIS
+SQL PORTFOLIO PROJECT DOCUMENTATION
+============================================================
+
+1. PROJECT OVERVIEW
+-------------------
+Project Title: Flipkart Product Analysis
+Tool: PostgreSQL
+Dataset Source: Kaggle
+Dataset Type: Synthetic dataset
+Dataset File: flipkard.csv
+SQL Table: project_9_flipkart_product_data_analysis
+
+Objective:
+Analyze product information using SQL and practice practical business
+questions involving subqueries, joins, window functions, set operations,
+filtering, aggregation, and CTEs.
+
+2. DATASET OVERVIEW
+-------------------
+Number of records: 80,000
+Number of columns: 20
+
+Columns:
+- product_id
+- product_name
+- category
+- brand
+- seller
+- seller_city
+- price
+- discount_percent
+- final_price
+- rating
+- review_count
+- stock_available
+- units_sold
+- delivery_days
+- color
+- size
+- return_policy_days
+- is_returnable
+- payment_modes
+- product_score
+
+3. DATA VALIDATION NOTES
+------------------------
+- product_id: 80,000 unique values; no missing values.
+- product_name: 48,801 unique values.
+- category: 8 unique values.
+- brand: 15 unique values.
+- seller: 8 unique values.
+- seller_city: 8 unique values.
+- size: 5 distinct non-null values; 13,484 missing values.
+- payment_modes: 4 distinct values.
+- is_returnable: Boolean field.
+
+Note: The dataset is synthetic. Findings represent analysis of the supplied
+dataset, not verified real-world Flipkart business performance.
+
+4. SQL ANALYSIS
+---------------
+
+Q1. IDENTIFYING PRODUCTS IN HIGHLY RATED CATEGORIES
+---------------------------------------------------
+
+Business scenario:
+The e-commerce team wants to identify all products belonging to categories
+that have at least one highly rated product with substantial customer reviews.
+
+Business requirements:
+- Identify categories where at least one product has a rating of 4.5 or above
+  AND a review count of 1,000 or above.
+- Both conditions must be satisfied by the same product.
+- After identifying qualifying categories, retrieve all products belonging
+  to those categories.
+
+Expected output:
+- Product ID
+- Product Name
+- Category
+- Brand
+- Rating
+- Review Count
+- Final Price
+
+SQL concepts:
+- Multi-row subquery
+- IN operator
+- Filtering
+- CTE
+
+
+Q2. ANALYZING PRODUCT AVAILABILITY ACROSS BUSINESS REGIONS
+---------------------------------------------------------
+
+Business scenario:
+The e-commerce team wants to understand product availability across different
+business regions. A supplementary table maps each seller city to a business
+region.
+
+Business requirements:
+- Retrieve products with stock_available greater than zero.
+- Match each product's seller_city with the supplementary city-region mapping.
+- Display each product with its corresponding business region.
+- Include the product's final price and available stock quantity.
+
+Supplementary table:
+Table name: city_region_mapping
+
+Columns:
+- seller_city: VARCHAR(50), NOT NULL
+- business_region: VARCHAR(50), NOT NULL
+
+Illustrative mapping records:
+- Chennai: South
+- Bengaluru: South
+- Hyderabad: South
+- Mumbai: West
+- Pune: West
+- Delhi: North
+- Kolkata: East
+- Ahmedabad: West
+
+Expected output:
+- Product ID
+- Product Name
+- Category
+- Seller
+- Seller City
+- Business Region
+- Final Price
+- Stock Available
+
+SQL concepts:
+- JOIN operations
+- INNER JOIN
+- Filtering
+- CTE
+
+
+Q3. RANKING PRODUCTS WITHIN EACH CATEGORY
+-----------------------------------------
+
+Business scenario:
+The e-commerce team wants to identify the highest-priced products within
+each product category to understand how product prices are distributed
+across categories.
+
+Business requirements:
+- Consider all products, regardless of stock availability.
+- Rank products within each category based on final_price, from highest
+  to lowest.
+- Assign ranking separately within each category.
+- Return the top three ranks from every category.
+- If multiple products have the same price, assign them the same rank.
+
+Expected output:
+- Product ID
+- Product Name
+- Category
+- Brand
+- Final Price
+- Price Rank
+
+SQL concepts:
+- Window functions
+- DENSE_RANK()
+- PARTITION BY
+- ORDER BY
+- Filtering
+- CTE
+
+Note:
+DENSE_RANK() assigns the same rank to tied prices. Therefore, a category
+may return more than three products when multiple products share one of
+its top three ranks.
+
+
+Q4. COMPARING HIGH-DEMAND AND HIGHLY RATED PRODUCTS
+--------------------------------------------------
+
+Business scenario:
+The e-commerce team wants to compare two groups of products: products with
+high sales volume and products with strong customer ratings. The objective
+is to review the performance of these groups at category level.
+
+Group 1 - High Demand:
+- Consider products with units_sold greater than or equal to 1,000.
+
+Group 2 - Highly Rated:
+- Consider products with rating greater than or equal to 4.5.
+- Also require review_count greater than or equal to 1,000.
+
+For each group, calculate the following at category level:
+- Number of qualifying products
+- Total units sold
+- Average rating
+- Number of returnable products
+- Number of non-returnable products
+
+Combine the two result sets using UNION ALL.
+
+Expected output:
+- Analysis Group (High Demand / Highly Rated)
+- Category
+- Product Count
+- Total Units Sold
+- Average Rating
+- Returnable Product Count
+- Non-Returnable Product Count
+
+SQL concepts:
+- Set operations
+- UNION ALL
+- Conditional aggregation
+- CASE WHEN
+- Aggregate functions: COUNT(), SUM(), AVG()
+- GROUP BY
+- String functions: UPPER(), TRIM()
+- Filtering
+- CTE
+
+Note:
+The dataset does not contain a date column, so date/time functions are not
+applicable to this question.
+
+
+5. PROJECT SUMMARY
+------------------
+SQL concepts practiced:
+- CTEs
+- Multi-row subqueries
+- IN operator
+- INNER JOIN
+- Window functions
+- DENSE_RANK()
+- PARTITION BY
+- UNION ALL
+- Conditional aggregation
+- CASE WHEN
+- Aggregate functions
+- String functions
+- Filtering
+- GROUP BY
+
+
+All four SQL questions were reviewed against their stated business
+requirements. SQL query scripts are maintained separately from this
+documentation.
+
+============================================================
+END OF DOCUMENT
+============================================================
